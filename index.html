@@ -37,55 +37,72 @@
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 leading-relaxed min-h-screen flex flex-col">
-  <header class="relative sm:sticky sm:top-0 z-20 text-white shadow-lg px-3 py-2.5 sm:px-4 sm:py-4 overflow-hidden" style="background: linear-gradient(125deg, rgba(6, 27, 51, 0.58) 0%, rgba(11, 46, 77, 0.48) 55%, rgba(15, 76, 129, 0.58) 100%), url('burbujas.jpeg') center / cover no-repeat; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);">
-    <div class="max-w-6xl mx-auto flex flex-row items-center justify-between gap-4 sm:gap-6">
-      <div class="relative shrink-0 order-1 mr-auto pb-2">
-        <img
-          src="tecnico.jpeg"
-          alt="Técnico reparador de lavarropas"
-          class="w-16 h-20 sm:w-36 sm:h-44 object-cover object-[50%_12%] rounded-xl border-2 border-white/35 shadow-xl bg-white/10 block"
-        />
-        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[9px] sm:text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-full shadow whitespace-nowrap">
-          SERVICIO TÉCNICO
-        </span>
+  <header class="relative sm:sticky sm:top-0 z-20 text-white shadow-lg px-3 py-3 sm:px-4 sm:py-4 overflow-hidden" style="background: linear-gradient(125deg, rgba(6, 27, 51, 0.52) 0%, rgba(11, 46, 77, 0.42) 55%, rgba(15, 76, 129, 0.48) 100%), url('burbujas.jpeg') center / cover no-repeat; text-shadow: 0 2px 8px rgba(4, 18, 34, 0.85);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6">
+      <div class="flex items-center gap-3 sm:block sm:shrink-0 sm:mr-auto">
+        <div class="flex flex-col items-center shrink-0">
+          <img
+            src="tecnico.jpeg"
+            alt="Técnico reparador de lavarropas"
+            class="w-16 h-20 sm:w-36 sm:h-44 object-cover object-[50%_12%] rounded-xl border-2 border-white/35 shadow-xl bg-white/10 block"
+          />
+          <span class="mt-1 sm:mt-0 sm:hidden bg-amber-400 text-slate-900 text-[9px] font-extrabold tracking-wider px-2 py-0.5 rounded-full shadow whitespace-nowrap">
+            SERVICIO TÉCNICO
+          </span>
+          <div class="relative hidden sm:block">
+            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-full shadow whitespace-nowrap">
+              SERVICIO TÉCNICO
+            </span>
+          </div>
+        </div>
+        <div class="min-w-0 sm:hidden">
+          <div class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full mb-1">
+            Tu Ayudante Técnico
+          </div>
+          <h1 class="text-sm font-bold leading-snug px-2.5 py-1 rounded-lg bg-slate-950/70 border border-white/20 text-white">
+            Pack de Fichas: Errores, Rodamientos y Electrónica
+          </h1>
+        </div>
       </div>
 
-      <div class="flex-1 min-w-0 order-2">
-        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-0.5 rounded-full mb-1.5">
+      <div class="flex-1 min-w-0">
+        <div class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-0.5 rounded-full mb-1.5">
           Tu Ayudante Técnico
         </div>
-        <h1 class="inline-block text-base sm:text-2xl font-bold tracking-tight mb-1 px-2.5 py-0.5 rounded-lg bg-slate-950/60 border border-white/20 text-white">Pack de Fichas: Errores, Rodamientos y Electrónica</h1>
-        <p class="text-xs sm:text-sm text-white/90 mb-3">
+        <h1 class="hidden sm:inline-block text-2xl font-bold tracking-tight mb-1.5 px-3 py-1 rounded-lg bg-slate-950/70 border border-white/20 text-white shadow-md">
+          Pack de Fichas: Errores, Rodamientos y Electrónica
+        </h1>
+        <p class="text-[11px] sm:text-sm text-white/90 mb-2 sm:mb-3">
           Buscador offline por marca, área, código, rodamiento o componente electrónico + acceso a videos en YouTube.
         </p>
 
-        <div class="flex flex-wrap items-center gap-2 mb-2">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 mb-2">
           <input
             id="q"
             type="search"
-            placeholder="Buscar código, falla, rodamiento o componente (ej: triac, varistor, mosfet, SMD, 6205, Midea)..."
+            placeholder="Buscar código, falla, rodamiento o componente..."
             autocomplete="off"
-            class="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-lg text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-300"
+            class="w-full sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-lg text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-300"
           />
-          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por marca">
-            <button type="button" class="filter-btn active px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="ALL">Todos</button>
-            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Drean">Drean</button>
-            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="LG">LG</button>
-            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Samsung">Samsung</button>
-            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Midea">Midea</button>
-            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="General">Electrónica</button>
+          <div class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filtrar por marca">
+            <button type="button" class="filter-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="ALL">Todos</button>
+            <button type="button" class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Drean">Drean</button>
+            <button type="button" class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="LG">LG</button>
+            <button type="button" class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Samsung">Samsung</button>
+            <button type="button" class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Midea">Midea</button>
+            <button type="button" class="filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="General">Electrónica</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="Filtrar por área">
-          <span class="text-white/85 mr-1">Área:</span>
-          <button type="button" class="cat-btn active px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="ALL">Todas</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Agua">Agua y desagote</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Sensores">Sensores y temp.</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Placa">Placa / motor</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Puerta">Puerta y mecánica</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Rodamientos">Rodamientos y retén</button>
-          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Electronica">Electrónica / Medición</button>
+        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-xs overflow-x-auto pb-1" role="group" aria-label="Filtrar por área">
+          <span class="text-white/85 mr-1 shrink-0">Área:</span>
+          <button type="button" class="cat-btn active shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="ALL">Todas</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Agua">Agua y desagote</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Sensores">Sensores y temp.</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Placa">Placa / motor</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Puerta">Puerta y mecánica</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Rodamientos">Rodamientos y retén</button>
+          <button type="button" class="cat-btn shrink-0 px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Electronica">Electrónica / Medición</button>
         </div>
       </div>
     </div>
@@ -97,7 +114,7 @@
     </div>
 
     <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm text-slate-600 shadow-xs">
-      <span id="count" class="font-medium text-slate-700">Mostrando 54 fichas</span>
+      <span id="count" class="font-medium text-slate-700">Mostrando 56 fichas</span>
       <div id="brandSummary" class="flex flex-wrap gap-1.5"></div>
       <span class="text-slate-500">Guía rápida · YouTube solo con internet</span>
     </div>
@@ -280,7 +297,6 @@
       { id: "R7", brand: "Drean", cat: "Rodamientos", code: "ROD-GEN", title: "Diagnóstico previo: rulemán vs. amortiguadores", cause: "Evitar desarmar cuba sin confirmar falla", check: "Girar tambor vacío rápido con la mano: ronquido/aspereza indica rodamiento; rebote/golpe lateral indica amortiguadores.", measure: "Levantar levemente el tambor desde la boca para detectar juego vertical del eje.", query: "como saber si fallan rodamientos o amortiguadores lavarropas" }
     ];
 
-    
     const CAT_LABELS = {
       "Agua": "Agua y desagote",
       "Sensores": "Sensores y temp.",
@@ -289,8 +305,6 @@
       "Rodamientos": "Rodamientos y retén",
       "Electronica": "Electrónica / Medición"
     };
-
-    
 
     const BRAND_CLASSES = {
       Drean: { badge: 'bg-drean', bar: 'bg-drean' },
