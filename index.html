@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pack de Fichas — Lavarropas Automáticos | Tu Ayudante Técnico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              deep: '#0b2e4d',
+              accent: '#0f4c81',
+              soft: '#e6f0f8',
+            },
+            drean: '#1d6fa5',
+            lg: '#a51d3a',
+            samsung: '#1f4e79',
+            midea: '#007f8c',
+            elec: '#4c1d95',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Fallback offline styles if CDN is unavailable */
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .filter-btn.active, .cat-btn.active {
+      background-color: #ffffff !important;
+      color: #0f4c81 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 leading-relaxed min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 text-white shadow-lg px-4 py-4 overflow-hidden" style="background: linear-gradient(125deg, rgba(6, 27, 51, 0.58) 0%, rgba(11, 46, 77, 0.48) 55%, rgba(15, 76, 129, 0.58) 100%), url('burbujas.jpeg') center / cover no-repeat; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);">
+    <div class="max-w-6xl mx-auto flex flex-row items-center justify-between gap-4 sm:gap-6">
+      <div class="relative shrink-0 order-1 mr-auto">
+        <img
+          src="tecnico.jpeg"
+          alt="Técnico reparador de lavarropas"
+          class="w-24 h-28 sm:w-36 sm:h-44 object-cover object-[50%_12%] rounded-xl border-2 border-white/35 shadow-xl bg-white/10 block"
+        />
+        <span class="absolute -bottom-2 right-1.5 bg-amber-400 text-slate-900 text-[9px] sm:text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-full shadow whitespace-nowrap">
+          SERVICIO TÉCNICO
+        </span>
+      </div>
+
+      <div class="flex-1 min-w-0 order-2">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-0.5 rounded-full mb-1.5">
+          Tu Ayudante Técnico
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight mb-1">
+          Pack de Fichas: Errores, Rodamientos y Electrónica
+        </h1>
+        <p class="text-xs sm:text-sm text-white/90 mb-3">
+          Buscador offline por marca, área, código, rodamiento o componente electrónico + acceso a videos en YouTube.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <input
+            id="q"
+            type="search"
+            placeholder="Buscar código, falla, rodamiento o componente (ej: triac, varistor, mosfet, SMD, 6205, Midea)..."
+            autocomplete="off"
+            class="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-lg text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-300"
+          />
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por marca">
+            <button type="button" class="filter-btn active px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="ALL">Todos</button>
+            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Drean">Drean</button>
+            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="LG">LG</button>
+            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Samsung">Samsung</button>
+            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="Midea">Midea</button>
+            <button type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-brand="General">Electrónica</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="Filtrar por área">
+          <span class="text-white/85 mr-1">Área:</span>
+          <button type="button" class="cat-btn active px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="ALL">Todas</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Agua">Agua y desagote</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Sensores">Sensores y temp.</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Placa">Placa / motor</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Puerta">Puerta y mecánica</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Rodamientos">Rodamientos y retén</button>
+          <button type="button" class="cat-btn px-2.5 py-1 rounded-lg border border-white/35 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer" data-cat="Electronica">Electrónica / Medición</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+    <div class="bg-amber-50 border-l-4 border-amber-400 text-slate-800 px-4 py-3 rounded-r-lg text-sm mb-4 shadow-xs">
+      <strong class="font-semibold">Seguridad:</strong> Desenchufá el lavarropas, cerrá la llave de paso y descargá los capacitores electrolíticos de la fuente antes de medir en escala de ohmios o diodos. Para pruebas con placa energizada en banco, usá lámpara en serie.
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm text-slate-600 shadow-xs">
+      <span id="count" class="font-medium text-slate-700">Mostrando 54 fichas</span>
+      <div id="brandSummary" class="flex flex-wrap gap-1.5"></div>
+      <span class="text-slate-500">Guía rápida · YouTube solo con internet</span>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+  </main>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 py-5 text-xs text-slate-500 border-t border-slate-200">
+    <strong class="text-slate-700">Servicio Técnico Cruz del Eje</strong> — Pack de Fichas Rápidas (Lavarropas Automáticos). Los botones abren videos o búsquedas de YouTube en una pestaña nueva.
+  </footer>
+
+  <script>
+    const FICHAS = [
+      // === ELECTRÓNICA GENERAL: MEDICIÓN DE COMPONENTES ===
+      {
+        id: "E1", brand: "General", cat: "Electronica", code: "TRIAC",
+        title: "Medición de TRIACs (bomba, válvula, motor)",
+        cause: "Fuga, corto o compuerta abierta que deja activo o muerto el periférico",
+        check: "Identificar terminales MT1 (A1), MT2 (A2) y Gate (G) según hoja de datos. Medir con placa desenergizada (ideal desoldar al menos dos patas).",
+        measure: "En escala de diodo/continuidad: entre MT1 y MT2 debe marcar abierto (OL). Entre MT1 y Gate suele medir ~40–200 Ω (o caída de diodo según modelo). Si pita en corto entre MT1-MT2 o MT2-G, reemplazar.",
+        query: "como medir triac de placa lavarropas con multimetro"
+      },
+      {
+        id: "E2", brand: "General", cat: "Electronica", code: "VARISTOR",
+        title: "Medición de Varistores (VDR / MOV)",
+        cause: "Protección contra picos de tensión; se pone en corto o estalla",
+        check: "Inspección visual buscando fisuras, hollín o olor a quemado cerca de la entrada de 220 V y salidas de actuadores.",
+        measure: "En escala de megaohmios o continuidad: un varistor sano marca circuito abierto (OL) en ambos sentidos. Si marca continuidad, baja resistencia o se ve quemado, reemplazarlo y revisar pista/fusible asociado.",
+        query: "como probar varistor placa lavarropas con tester"
+      },
+      {
+        id: "E3", brand: "General", cat: "Electronica", code: "R-FUSIBLE",
+        title: "Medición de Resistencia Fusible (R-Fuse)",
+        cause: "Se abre como fusible ante corto en fuente conmutada o periférico",
+        check: "Ubicada en la entrada de la fuente (suele ser de 10 Ω, 22 Ω, 47 Ω o 100 Ω, 1–2 W, cuerpo verde o gris).",
+        measure: "En escala de ohmios (200 Ω): debe coincidir con su código de colores (±5 %). Si marca OL o fuera de valor, está abierta; antes de cambiarla, revisar corto en IC oscilador/PWM, diodos y capacitores.",
+        query: "resistencia fusible abierta placa lavarropas como medir"
+      },
+      {
+        id: "E4", brand: "General", cat: "Electronica", code: "MOSFET / IGBT",
+        title: "Medición de MOSFETs e IGBTs",
+        cause: "Corto interno en etapa de potencia / fuente / inverter",
+        check: "Descargar Gate tocando brevemente con pinza metálica los tres pines (sin energía). Ubicar Gate (G), Drain (D) y Source (S).",
+        measure: "En escala de diodo: punta roja en S y negra en D marca el diodo parásito (~0.45–0.65 V); al invertir debe marcar OL. Entre G-D y G-S siempre debe dar OL. Si pita entre dos pines cualesquiera, está en corto.",
+        query: "como medir mosfet placa lavarropas multimetro"
+      },
+      {
+        id: "E5", brand: "General", cat: "Electronica", code: "DIODO SMD",
+        title: "Medición de Diodos SMD y Rectificadores",
+        cause: "Diodo en corto o abierto en fuente o protección de relés",
+        check: "Identificar la franja del cátodo (-). Para lecturas precisas ante sospecha, levantar una pata del circuito.",
+        measure: "En modo diodo: punta roja en ánodo (+) y negra en cátodo (-) marca ~0.5–0.7 V (silicio) o ~0.2–0.35 V (Schottky). Al invertir marca OL. Si pita o marca 0.00 V en ambos sentidos, está en corto.",
+        query: "como medir diodos smd placa lavarropas multimetro"
+      },
+      {
+        id: "E6", brand: "General", cat: "Electronica", code: "CAPACITOR",
+        title: "Medición de Capacitores Electrolíticos y de Poliéster",
+        cause: "Pérdida de capacidad, ESR alta o hinchazón que genera reinicios",
+        check: "Descargar siempre el capacitor antes de medir. Revisar si la tapa superior está hinchada o hay líquido seco en la base.",
+        measure: "Medir con capacímetro o medidor de ESR fuera de placa (comparar µF con lo impreso; tolerancia habitual ±20 %). En modo diodo/ohmios no debe quedar en corto permanente.",
+        query: "como probar capacitores placa lavarropas fuente"
+      },
+
+      // === FALLAS EN PLACAS POR MODELO Y SOLUCIÓN ===
+      {
+        id: "P1", brand: "Drean", cat: "Electronica", code: "PCB-DR1",
+        title: "Placa Drean Blue / Next: no enciende (muerta)",
+        cause: "Resistencia fusible abierta + IC oscilador (ej. LNK/TNY) o varistor en corto",
+        check: "Revisar entrada de 220 V, varistor, resistencia fusible, diodo rectificador SMD y capacitor electrolítico principal.",
+        measure: "Si la resistencia fusible está abierta, casi siempre el IC de fuente también entró en corto. Solución: cambiar kit completo (IC oscilador + R-fusible + electrolíticos de 5 V/12 V) y probar con lámpara en serie.",
+        query: "reparar placa lavarropas drean blue no enciende fuente"
+      },
+      {
+        id: "P2", brand: "Drean", cat: "Electronica", code: "PCB-DR2",
+        title: "Placa Drean: no activa bomba, válvula o bloqueapuerta",
+        cause: "TRIAC explotado o pista quemada por corto en periférico externo",
+        check: "Seguir la pista desde el pin del conector hasta su TRIAC y resistencia de compuerta (Gate).",
+        measure: "Antes de poner la placa reparada, medir en el lavarropas la bomba/electroválvula/traba. Solución: reemplazar TRIAC, resistencia de Gate alterada y reconstruir pista volada; cambiar el periférico dañado para no quemar de nuevo.",
+        query: "cambiar triac placa lavarropas drean pista quemada"
+      },
+      {
+        id: "P3", brand: "LG", cat: "Electronica", code: "PCB-LG1",
+        title: "Placa LG Direct Drive: no enciende / muerta",
+        cause: "Fuente conmutada dañada o soldaduras frías en resina",
+        check: "Retirar con cuidado la resina epoxi solo en la zona de la fuente (fusible, varistor, puente rectificador e IC PWM).",
+        measure: "Medir continuidad en fusible, corto en puente/IC y tensión de 5 V / 12 V / 15 V tras el secundario. Solución: reemplazar regulador/IC y capacitores secos; resellar la zona intervenida con barniz dieléctrico o silicona neutra.",
+        query: "reparar placa lavarropas LG no enciende resina"
+      },
+      {
+        id: "P4", brand: "LG", cat: "Electronica", code: "PCB-LG2",
+        title: "Placa LG Direct Drive: error LE / motor no gira",
+        cause: "Módulo IPM en corto o falta de alimentación al sensor Hall",
+        check: "Primero descartar el sensor Hall en el estator y el cableado. Luego revisar el módulo IPM y resistencias shunt en placa.",
+        measure: "Medir si hay corto entre las fases U-V-W del motor en el conector de la placa o entre DC+ y DC-. Solución: si el IPM está en corto, reemplazar el módulo IPM y revisar resistencias de bajo valor asociadas.",
+        query: "reparar placa lavarropas LG error LE modulo IPM"
+      },
+      {
+        id: "P5", brand: "Samsung", cat: "Electronica", code: "PCB-SM1",
+        title: "Placa Samsung EcoBubble / Inverter: sin encendido",
+        cause: "Fuente conmutada abierta, relé de alimentación o capacitor seco",
+        check: "Despejar la silicona en el sector de fuente primaria: fusible, varistor, puente de diodos e IC oscilador.",
+        measure: "Comprobar tensión en el filtro principal (~310 V DC con lámpara serie) y salidas de 5 V y 12 V DC. Solución: cambiar IC de fuente, resistencia fusible y electrolíticos inflados; revisar pistas finas sulfatadas.",
+        query: "reparar placa lavarropas samsung no enciende"
+      },
+      {
+        id: "P6", brand: "Samsung", cat: "Electronica", code: "PCB-SM2",
+        title: "Placa Samsung: error 3C/3E o relé calefactor pegado (HE)",
+        cause: "Soldaduras frías en relés o fallo en etapa driver de motor/inverter",
+        check: "Observar debajo de los relés de potencia y el módulo inverter buscando anillos de soldadura quebrados o recalentamiento.",
+        measure: "Probar bobina de relé (12 V DC) y continuidad de contactos al activar. Solución: resoldar todos los pines de relés con estaño nuevo y reemplazar relé con contactos fogueados o módulo inverter dañado.",
+        query: "reparar placa lavarropas samsung error 3C HE rele"
+      },
+      {
+        id: "P7", brand: "Midea", cat: "Electronica", code: "PCB-MD1",
+        title: "Placa Midea: no enciende o se apaga durante el ciclo",
+        cause: "Fallo en fuente primaria (IC PWM/LNK), varistor o soldaduras frías",
+        check: "Inspeccionar entrada de 220 V, fusible, varistor, diodos rectificadores y capacitores de filtro en la placa de potencia.",
+        measure: "Medir continuidad en fusible/resistor fusible y estabilidad de 5 V/12 V en el regulador. Solución: reemplazar componentes de fuente en corto y capacitares desvalorizados; resoldar conectores principales.",
+        query: "reparar placa lavarropas midea no enciende"
+      },
+      {
+        id: "P8", brand: "Midea", cat: "Electronica", code: "PCB-MD2",
+        title: "Placa Midea: E21 / E30 / E60 por salida de placa",
+        cause: "TRIAC de bomba/traba en corto o relés/resistencias de motor abiertas",
+        check: "Verificar primero el periférico externo (bomba, bloqueapuerta o carbones). Luego rastrear la pista hacia su TRIAC o relé en PCB.",
+        measure: "Medir corto MT1-MT2 en TRIAC y continuidad en pistas/resistencias SMD de compuerta. Solución: cambiar TRIAC y resistencia SMD quemada, repasar soldaduras y confirmar buen estado del componente externo.",
+        query: "reparar placa lavarropas midea triac error E21 E30"
+      },
+
+      // === FICHAS DE ERRORES: DREAN ===
+      { id: "F1", brand: "Drean", cat: "Agua", code: "E01 / Error 1", title: "Carga de agua", cause: "Electroválvula o presostato", check: "Presión de red, filtro de entrada, continuidad de bobina y manguera del presostato.", measure: "Tensión en bornes de electroválvula durante carga.", query: "reparar error 1 lavarropas Drean electrovalvula presostato" },
+      { id: "F2", brand: "Drean", cat: "Agua", code: "E02 / Error 2", title: "Desagote", cause: "Bomba obstruida o quemada", check: "Objetos en bomba/filtro, altura y doblez de manguera, bobinado.", measure: "Continuidad de bomba y 220 V en etapa de drenaje.", query: "lavarropas Drean error 2 bomba desagote" },
+      { id: "F3", brand: "Drean", cat: "Puerta", code: "E03 / Error 3", title: "Bloqueapuerta", cause: "Traba o ficha sulfatada", check: "Pestillo, bisagra, sulfatación en conector, PTC/actuador.", measure: "Continuidad de enclavamiento tras pulso de cierre.", query: "cambiar blocapuertas lavarropas Drean error 3" },
+      { id: "F4", brand: "Drean", cat: "Placa", code: "E09 / Sin giro", title: "Placa y motor", cause: "TRIACs, carbones o periféricos", check: "Carbones/escobillas, tacómetro, mazo, TRIACs, varistores, resistencias fusibles, MOSFETs y diodos SMD.", measure: "Prueba de diodo y corto entre terminales sin energizar.", query: "reparar placa lavarropas Drean triac resistencia fusible" },
+
+      // === FICHAS DE ERRORES: LG ===
+      { id: "F5", brand: "LG", cat: "Agua", code: "OE", title: "Error de desagote", cause: "Bomba o manguera tapada", check: "Filtro frontal, impulsor trabado, manguera o altura de sifón.", measure: "Resistencia de bomba y alimentación en vaciado.", query: "lavarropas LG error OE limpiar bomba desagote" },
+      { id: "F6", brand: "LG", cat: "Agua", code: "IE", title: "Entrada de agua", cause: "Presión o electroválvula", check: "Grifo abierto, malla sucia, mangueras invertidas, válvula.", measure: "Verificar caudal inicial y respuesta de nivel.", query: "lavarropas LG error IE electrovalvula" },
+      { id: "F7", brand: "LG", cat: "Puerta", code: "dE", title: "Puerta abierta", cause: "Microswitch o traba", check: "Ropa en burlete, alineación de gancho, switch de puerta.", measure: "Conmutación limpia del microinterruptor al cerrar.", query: "lavarropas LG error dE traba puerta" },
+      { id: "F8", brand: "LG", cat: "Puerta", code: "dE1", title: "Puerta abierta (subcódigo 1)", cause: "Switch no detecta cierre inicial", check: "Ropa atrapada, gancho doblado, pestillo roto o conector flojo en traba.", measure: "Continuidad en pines del bloqueapuerta al presionar puerta.", query: "lavarropas LG error dE1 puerta" },
+      { id: "F9", brand: "LG", cat: "Puerta", code: "dE2", title: "Puerta no traba (subcódigo 2)", cause: "Falla de enclavamiento / traba", check: "Módulo de traba, bobina/PTC, sulfatación en ficha o salida en placa.", measure: "Verificar pulso de activación y confirmación de traba cerrada.", query: "lavarropas LG error dE2 traba puerta" },
+      { id: "F10", brand: "LG", cat: "Placa", code: "LE / LE1", title: "Motor Direct Drive", cause: "Sensor Hall o cableado", check: "Sobrecarga, rotor flojo, ficha del sensor Hall, estator.", measure: "Continuidad equilibrada entre fases y señal Hall.", query: "lavarropas LG error LE sensor hall motor direct drive" },
+      { id: "F11", brand: "LG", cat: "Agua", code: "FE", title: "Desbordamiento de agua", cause: "Electroválvula no corta o presostato", check: "Restos/sarro en diafragma de válvula, manguera del presostato suelta o obstruida.", measure: "Comprobar si entra agua con el equipo apagado o sin pulso.", query: "lavarropas LG error FE desbordamiento agua" },
+      { id: "F12", brand: "LG", cat: "Sensores", code: "PE", title: "Sensor de nivel / presostato", cause: "Presostato dañado o conexión", check: "Cámara de aire tapada, ficha sulfatada, frecuencia de salida del sensor.", measure: "Lectura de continuidad/frecuencia y revisión de arnés a placa.", query: "lavarropas LG error PE presostato" },
+      { id: "F13", brand: "LG", cat: "Sensores", code: "tE", title: "Termistor / temperatura", cause: "Sensor NTC abierto o en corto", check: "Conector del sensor NTC, cableado cortado o resistencia fuera de rango.", measure: "Resistencia del termistor a temperatura ambiente (kΩ).", query: "lavarropas LG error tE termistor" },
+      { id: "F14", brand: "LG", cat: "Placa", code: "AE / PF", title: "Tensión o corte de energía", cause: "Caída de red o fuente de placa", check: "Tensión en tomacorriente, zapatilla/regulador, corte durante ciclo.", measure: "Medir tensión estable bajo carga y revisar capacitores/fuente.", query: "lavarropas LG error AE corte energia" },
+      { id: "F15", brand: "LG", cat: "Puerta", code: "CL", title: "Bloqueo infantil", cause: "Seguridad de panel activa", check: "No es falla de hardware; botones bloqueados para evitar cambios.", measure: "Desactivar según combinación indicada en el panel (mantener pulsado).", query: "lavarropas LG error CL bloqueo infantil" },
+
+      // === FICHAS DE ERRORES: SAMSUNG ===
+      { id: "F16", brand: "Samsung", cat: "Agua", code: "4C / 4E", title: "Suministro de agua", cause: "Filtro o válvula", check: "Filtro de toma, presión de red, manguera aplastada.", measure: "Caída de tensión y caudal en el primer minuto.", query: "lavarropas Samsung error 4C 4E" },
+      { id: "F17", brand: "Samsung", cat: "Agua", code: "4C2", title: "Agua demasiado caliente en entrada", cause: "Mangueras invertidas o sensor NTC", check: "Entrada fría conectada al agua caliente (>50 °C) en ciclos delicados/fríos.", measure: "Verificar temperatura de ingreso y lectura de termistor.", query: "lavarropas Samsung error 4C2 agua caliente" },
+      { id: "F18", brand: "Samsung", cat: "Agua", code: "5C / 5E", title: "No evacúa agua", cause: "Trampa o bomba fatigada", check: "Obstrucción en trampa/bomba, altura de descarga.", measure: "Consumo y giro libre del rotor sin juego excesivo.", query: "lavarropas Samsung error 5C 5E bomba" },
+      { id: "F19", brand: "Samsung", cat: "Puerta", code: "dC / dE", title: "Puerta mal cerrada", cause: "Cierre o bloqueapuertas", check: "Resorte, enganche, conector y módulo de traba.", measure: "Señal de cierre confirmada en placa principal.", query: "lavarropas Samsung error dC dE puerta" },
+      { id: "F20", brand: "Samsung", cat: "Puerta", code: "dC1 / dE1", title: "Traba de puerta (subcódigo)", cause: "Fallo de bloqueo o apertura", check: "Conector sulfatado, pestillo forzado o actuador trabado.", measure: "Continuidad del circuito de bloqueo y estado en placa.", query: "lavarropas Samsung error dC1 dE1 puerta" },
+      { id: "F21", brand: "Samsung", cat: "Puerta", code: "UE / UB", title: "Desbalanceo", cause: "Carga o amortiguadores", check: "Distribución de ropa, nivelación de patas, amortiguadores.", measure: "Prueba de rebote manual del tambor.", query: "lavarropas Samsung error UE desbalanceo" },
+      { id: "F22", brand: "Samsung", cat: "Placa", code: "3C / 3E", title: "Motor / tacómetro / inverter", cause: "Rotor trabado o señal de giro", check: "Bloqueo mecánico del tambor, arnés del motor, módulo inverter o placa.", measure: "Continuidad de bobinados y revisión de soldaduras/ficha.", query: "lavarropas Samsung error 3C 3E motor" },
+      { id: "F23", brand: "Samsung", cat: "Agua", code: "LC / LE / LE1", title: "Fuga de agua", cause: "Pérdida interna o boya inferior", check: "Abrazaderas, manguera de cuba/bomba, retén, agua en bandeja base.", measure: "Inspección visual con linterna y prueba de estanqueidad.", query: "lavarropas Samsung error LC LE fuga agua" },
+      { id: "F24", brand: "Samsung", cat: "Sensores", code: "tC / tE", title: "Sensor de temperatura", cause: "NTC fuera de rango o cableado", check: "Conector del sensor térmico, sulfatación, corte en mazo.", measure: "Resistencia óhmica del sensor NTC.", query: "lavarropas Samsung error tC tE sensor temperatura" },
+      { id: "F25", brand: "Samsung", cat: "Sensores", code: "HE / Hr", title: "Resistencia calefactora", cause: "Calentador abierto o relé", check: "Resistencia de agua, termofusible/NTC asociado, relé de placa.", measure: "Resistencia óhmica del calefactor y aislamiento a tierra.", query: "lavarropas Samsung error HE resistencia" },
+      { id: "F26", brand: "Samsung", cat: "Placa", code: "bE / bE2", title: "Botón trabado / relé", cause: "Tecla pegada o fallo de placa", check: "Panel frontal con humedad/suciedad, pulsador atascado.", measure: "Reset eléctrico (desenchufar unos minutos) y prueba de teclas.", query: "lavarropas Samsung error bE boton trabado" },
+      { id: "F27", brand: "Samsung", cat: "Agua", code: "Sud / SUdS", title: "Exceso de espuma", cause: "Detergente excesivo o no apto", check: "Cantidad y tipo de jabón (baja espuma), filtro de drenaje.", measure: "Ejecutar ciclo de enjuague/drenaje sin agregar detergente.", query: "lavarropas Samsung error SUdS exceso espuma" },
+      { id: "F28", brand: "Samsung", cat: "Sensores", code: "8C / 8E", title: "Sensor MEMS / vibración", cause: "Vibración excesiva o placa", check: "Nivelación, piso inestable, amortiguadores, módulo de control.", measure: "Verificar estabilidad del gabinete y fijaciones.", query: "lavarropas Samsung error 8C 8E vibracion" },
+
+      // === FICHAS DE ERRORES: MIDEA ===
+      { id: "F29", brand: "Midea", cat: "Agua", code: "E10 / E1", title: "Entrada de agua (timeout)", cause: "Sin presión, filtro o electroválvula", check: "Canilla abierta, malla de entrada tapada, manguera doblada o bobina abierta.", measure: "Medir 220 V en electroválvula durante etapa de carga.", query: "lavarropas Midea error E10 E1 entrada de agua" },
+      { id: "F30", brand: "Midea", cat: "Agua", code: "E21 / E2", title: "Error de desagote", cause: "Bomba trabada o filtro obstruido", check: "Filtro frontal, objetos en turbina, altura/doblez de manguera de drenaje.", measure: "Continuidad de bomba de desagote y llegada de tensión.", query: "lavarropas Midea error E21 E2 desagote" },
+      { id: "F31", brand: "Midea", cat: "Puerta", code: "E30 / E3", title: "Bloqueapuerta / tapa abierta", cause: "Traba defectuosa o puerta mal cerrada", check: "Alineación de gancho, ropa atrapada en fuelle, conector sulfatado.", measure: "Continuidad en microswitch de enclavamiento al cerrar.", query: "lavarropas Midea error E30 E3 blocapuerta" },
+      { id: "F32", brand: "Midea", cat: "Puerta", code: "E4", title: "Desbalanceo (carga superior)", cause: "Ropa mal distribuida o suspensión", check: "Nivelación del gabinete, varillas de suspensión vencidas o interruptor de seguridad.", measure: "Reacomodar carga y probar rebote de tina.", query: "lavarropas Midea error E4 desbalanceo" },
+      { id: "F33", brand: "Midea", cat: "Placa", code: "E60 / E61", title: "Falla de motor o tacómetro", cause: "Carbones, ficha o placa", check: "Escobillas desgastadas, cableado del motor, sensor de velocidad/inverter.", measure: "Continuidad de bobinas y señal de tacómetro.", query: "lavarropas Midea error E60 motor" },
+      { id: "F34", brand: "Midea", cat: "Sensores", code: "F8 / E12", title: "Presostato o desborde", cause: "Sensor de nivel o cámara tapada", check: "Manguera de presostato pinchada/suelta, humedad en ficha o diafragma de válvula.", measure: "Verificar estanqueidad de manguera y respuesta del presostato.", query: "lavarropas Midea error F8 E12 presostato" },
+      { id: "F35", brand: "Midea", cat: "Placa", code: "F2 / F5", title: "Error de EEPROM / placa", cause: "Memoria o lectura de peso anómala", check: "Reiniciar equipo desenchufando 5 min; revisar humedad o sulfatación en placa.", measure: "Tensión de fuente estable en PCB.", query: "lavarropas Midea error F2 F5 placa" },
+
+      // === CAMBIOS DE RODAMIENTOS Y RETÉN ===
+      { id: "R1", brand: "Drean", cat: "Rodamientos", code: "ROD-DR1", title: "Cambio de rodamientos Drean Blue / Next", cause: "Ruido a turbina, juego axial o pérdida de óxido", check: "Retirar contrapesos, fuelle y motor; sacar cuba del gabinete y abrir semicubas para extraer eje/trípode.", measure: "Verificar pistas del eje y colocar rulemanes (ej. 6204/6205 o 6205/6206 según modelo) + retén nuevo.", url: "https://www.youtube.com/watch?v=opqJkTuT4ZQ", query: "lavarropas Drean Blue Next cambio de rodamientos reten" },
+      { id: "R2", brand: "Drean", cat: "Rodamientos", code: "ROD-DR2", title: "Colocación de rulemanes y retén en tambor", cause: "Montaje correcto para evitar filtraciones", check: "Limpiar alojamiento, lubricar labio del retén con grasa de silicona/litio adecuada y asentar a tope.", measure: "Comprobar giro suave sin rozamiento ni juego antes de armar cuba.", url: "https://www.youtube.com/watch?v=bUrn68vBNdE", query: "como colocar rulemanes rodamientos y reten lavarropas automatico" },
+      { id: "R3", brand: "LG", cat: "Rodamientos", code: "ROD-LG1", title: "Cambio de rodamientos LG Direct Drive", cause: "Zumbido al centrifugar o mancha de grasa atrás", check: "Quitar rotor central, estator, mangueras y contrapesos; abrir cuba y revisar estado del eje/trípode.", measure: "Reemplazar ambos rodamientos y retén en kit; verificar alineación del sensor Hall al rearmar.", query: "cambio rodamientos lavarropas LG Direct Drive paso a paso" },
+      { id: "R4", brand: "Samsung", cat: "Rodamientos", code: "ROD-SM1", title: "Cambio de rodamientos y trípode Samsung", cause: "Golpeteo, tambor caído o óxido en rulemán", check: "Desarmar frente/fuelle, sacar cuba completa, revisar si el eje/trípode de aluminio está sulfatado o partido.", measure: "Cambiar par de rodamientos + retén (y trípode si presenta fisuras) antes de sellar semicubas.", query: "cambio rodamientos lavarropas Samsung tripode reten" },
+      { id: "R5", brand: "Midea", cat: "Rodamientos", code: "ROD-MD1", title: "Cambio de rodamientos Midea carga frontal", cause: "Zumbido fuerte en centrifugado o fuga trasera", check: "Retirar tapa superior/trasera, polea/correa, motor y contrapesos; abrir cuba para extraer tambor y rodamientos.", measure: "Confirmar numeración grabada en cada rodamiento y medida exacta del retén antes de comprar.", query: "cambio de rodamientos lavarropas Midea carga frontal" },
+      { id: "R6", brand: "Midea", cat: "Rodamientos", code: "ROD-MD2", title: "Cambio de caja / rodamientos Midea carga superior", cause: "Ruido metálico al lavar/centrifugar o pérdida central", check: "Desmontar agitador/pulsador, tuerca de canasto y protector inferior; evaluar cambio de caja completa.", measure: "Si el eje presenta desgaste o agua en caja, reemplazar conjunto de transmisión y retén.", query: "cambio caja rodamientos lavarropas Midea carga superior" },
+      { id: "R7", brand: "Drean", cat: "Rodamientos", code: "ROD-GEN", title: "Diagnóstico previo: rulemán vs. amortiguadores", cause: "Evitar desarmar cuba sin confirmar falla", check: "Girar tambor vacío rápido con la mano: ronquido/aspereza indica rodamiento; rebote/golpe lateral indica amortiguadores.", measure: "Levantar levemente el tambor desde la boca para detectar juego vertical del eje.", query: "como saber si fallan rodamientos o amortiguadores lavarropas" }
+    ];
+
+    
+    const CAT_LABELS = {
+      "Agua": "Agua y desagote",
+      "Sensores": "Sensores y temp.",
+      "Placa": "Placa / motor",
+      "Puerta": "Puerta y mecánica",
+      "Rodamientos": "Rodamientos y retén",
+      "Electronica": "Electrónica / Medición"
+    };
+
+    
+
+    const BRAND_CLASSES = {
+      Drean: { badge: 'bg-drean', bar: 'bg-drean' },
+      LG: { badge: 'bg-lg', bar: 'bg-lg' },
+      Samsung: { badge: 'bg-samsung', bar: 'bg-samsung' },
+      Midea: { badge: 'bg-midea', bar: 'bg-midea' },
+      General: { badge: 'bg-elec', bar: 'bg-elec' },
+    };
+
+    const CAT_CLASSES = {
+      Rodamientos: 'bg-amber-100 text-amber-900',
+      Electronica: 'bg-violet-100 text-violet-900',
+    };
+
+    const grid = document.getElementById("grid");
+    const q = document.getElementById("q");
+    const count = document.getElementById("count");
+    let activeBrand = "ALL";
+    let activeCat = "ALL";
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const filtered = FICHAS.filter(f => {
+        const brandOk = activeBrand === "ALL" || f.brand === activeBrand;
+        const catOk = activeCat === "ALL" || f.cat === activeCat;
+        const text = `${f.id} ${f.brand} ${f.cat} ${f.code} ${f.title} ${f.cause} ${f.check} ${f.measure}`.toLowerCase();
+        return brandOk && catOk && (!term || text.includes(term));
+      });
+      count.textContent = `Mostrando ${filtered.length} de ${FICHAS.length} fichas`;
+
+      grid.innerHTML = filtered.map(f => {
+        const url = f.url ? f.url : "https://www.youtube.com/results?search_query=" + encodeURIComponent(f.query);
+        const btnText = f.url ? "Ver video en YouTube" : "Buscar video en YouTube";
+        const brandStyle = BRAND_CLASSES[f.brand] || { badge: 'bg-brand-accent', bar: 'bg-brand-accent' };
+        const catStyle = CAT_CLASSES[f.cat] || 'bg-slate-100 text-slate-700';
+        const copyPayload = `${f.code} — ${f.title}: ${f.measure.replace(/"/g, '&quot;')}`;
+
+        return `
+          <article class="relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 transition">
+            <div class="absolute top-0 left-0 right-0 h-1 ${brandStyle.bar}"></div>
+            <div class="pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs sm:text-sm font-bold bg-brand-soft text-brand-accent px-2.5 py-0.5 rounded-md">${f.code}</span>
+                <span class="text-[11px] font-bold uppercase text-white px-2.5 py-0.5 rounded-full ${brandStyle.badge}">${f.brand}</span>
+              </div>
+              <div class="mt-2">
+                <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md ${catStyle}">${CAT_LABELS[f.cat] || f.cat}</span>
+              </div>
+              <h2 class="text-base font-bold text-slate-900 mt-1.5">${f.id}. ${f.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5 mb-2">${f.cause}</p>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-2 text-xs text-slate-800 mb-1.5">
+                <strong class="text-brand-accent font-semibold">Revisar:</strong> ${f.check}
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-2 text-xs text-slate-800">
+                <strong class="text-brand-accent font-semibold">Medición / solución:</strong> ${f.measure}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <a class="flex-1 text-center text-xs sm:text-sm font-semibold bg-brand-accent hover:bg-brand-deep text-white px-3 py-2 rounded-lg transition no-underline" href="${url}" target="_blank" rel="noopener noreferrer">${btnText}</a>
+              <button type="button" class="copy-btn shrink-0 bg-brand-soft hover:bg-sky-100 text-brand-accent border border-sky-200 text-xs font-bold px-3 py-2 rounded-lg transition cursor-pointer" data-copy="${copyPayload}">Copiar</button>
+            </div>
+          </article>
+        `;
+      }).join("") || `
+        <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-xl p-7 text-center text-slate-500">
+          No hay fichas que coincidan con "<strong class="text-slate-800">${q.value}</strong>".<br>
+          <button type="button" id="resetFilters" class="mt-3 bg-brand-accent hover:bg-brand-deep text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">Limpiar filtros</button>
+        </div>
+      `;
+
+      const summaryEl = document.getElementById("brandSummary");
+      if (summaryEl) {
+        const counts = filtered.reduce((acc, item) => {
+          acc[item.brand] = (acc[item.brand] || 0) + 1;
+          return acc;
+        }, {});
+        summaryEl.innerHTML = Object.entries(counts)
+          .map(([b, n]) => `<span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">${b}: ${n}</span>`)
+          .join("");
+      }
+
+      const resetBtn = document.getElementById("resetFilters");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          q.value = "";
+          activeBrand = "ALL";
+          activeCat = "ALL";
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.brand === "ALL"));
+          document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "ALL"));
+          render();
+        });
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy || "";
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          const prev = btn.textContent;
+          btn.textContent = "Copiado";
+          btn.classList.remove("bg-brand-soft", "text-brand-accent", "border-sky-200");
+          btn.classList.add("bg-teal-700", "text-white", "border-teal-700");
+          setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove("bg-teal-700", "text-white", "border-teal-700");
+            btn.classList.add("bg-brand-soft", "text-brand-accent", "border-sky-200");
+          }, 1400);
+        });
+      });
+    }
+
+    q.addEventListener("input", render);
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBrand = btn.dataset.brand;
+        render();
+      });
+    });
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
